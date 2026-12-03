@@ -168,30 +168,24 @@ li{margin-bottom:.35rem;font-size:.9rem}
 </style>
 <style id="motyw-akademii">
 :root{
-  --tlo:#F4F1E9; --karta:#FBF8F1; --karta-2:#F5EFE3;
-  --tekst:#30252B; --tekst-cichy:#72666B; --linia:#E0D7C8;
-  --akcent:#30252B; --akcent-tlo:#F4E2D6;
-  --ok:#3F6B4A; --uwaga:#8A5A12; --alarm:#9B3B33;
-  --r:4px; --r-s:4px;
+  --tlo:#F7F4EF; --karta:#EFECE6; --karta-2:#F7F4EF;
+  --tekst:#231F1E; --tekst-cichy:#6E655F; --linia:#CBC6C1;
+  --akcent:#AE4D2A; --akcent-tlo:#F8EDE6;
+  --ok:#3D5A45; --uwaga:#8A5A12; --alarm:#9B3B33;
+  --r:12px; --r-s:8px;
 }
-@media (prefers-color-scheme:dark){
-  :root{--tlo:#171310;--karta:#211C17;--karta-2:#2A231D;--tekst:#F1E9DE;--tekst-cichy:#A89A89;
-    --linia:#372F27;--akcent:#D97A4D;--akcent-tlo:#3A2418;--ok:#7FB56B;--uwaga:#CFA53F;--alarm:#E06C6C}
-}
-body{font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif}
-h1,h2,h3{font-family:"Newsreader", Georgia, "Times New Roman", serif;letter-spacing:.005em}
-.glowny{color:#fff}
+body{font-family:"DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif}
+h1,h2,h3{font-family:"Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;letter-spacing:-.01em}
+.glowny{color:#FFFFFF}
 .nadtytul{letter-spacing:.13em}
 .pasek-akademii{position:sticky;top:0;z-index:20;display:flex;align-items:center;
   padding:calc(.7rem + env(safe-area-inset-top)) 1rem .7rem;
-  background:color-mix(in srgb,var(--karta) 92%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-  border-bottom:1px solid var(--linia);box-shadow:0 1px 2px rgba(20,20,19,.06)}
+  background:var(--karta);border-bottom:1px solid var(--linia)}
 .pasek-akademii-logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--tekst)}
 .pasek-akademii .znak{font-size:1.5rem;width:2.4rem;height:2.4rem;display:grid;place-items:center;
-  background:linear-gradient(160deg,#F1E4CB,var(--akcent-tlo));border:1px solid #D3C5AA;border-radius:12px}
-.pasek-akademii .nazwa{font-family:"Newsreader", Georgia, "Times New Roman", serif;font-weight:700;font-size:1.12rem;line-height:1.1}
+  background:var(--akcent-tlo);border:1px solid var(--linia);border-radius:12px}
+.pasek-akademii .nazwa{font-family:"Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-weight:700;font-size:1.12rem;line-height:1.1}
 .pasek-akademii .pod{font-size:.66rem;color:var(--tekst-cichy);text-transform:uppercase;letter-spacing:.13em}
-@media (prefers-color-scheme:dark){.pasek-akademii .znak{background:linear-gradient(160deg,#33291B,var(--akcent-tlo));border-color:#4A3F34}}
 </style>
 </head>
 <body>
