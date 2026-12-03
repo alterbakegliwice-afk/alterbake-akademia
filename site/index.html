@@ -94,8 +94,8 @@
   --ab-skorka:#231F1E;
   --ab-otreby:#6E655F;
   --ab-kreska:#CBC6C1;
-  --ab-terakota:#AE4D2A;
-  --ab-terakota_tlo:#F8EDE6;
+  --ab-akcent:#1F3A5F;
+  --ab-akcent_tlo:#E8EDF4;
   --ab-pszenica:#D99B26;
   --ab-rozmaryn:#3D5A45;
   --ab-bialy:#FFFFFF;
@@ -107,7 +107,7 @@
   --ab-font-mono:"Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --ab-r:12px; --ab-r-sm:8px;
   --ab-r-lg:18px;
-  --ab-terakota-wcisnieta:#8C3D21;
+  --ab-akcent-wcisniety:#162B47;
   --ab-tekstowy-wcisniety:#E5E0D8;
   --ab-nieaktywny-tlo:#CBC6C1;
   --ab-nieaktywny-tekst:#4A423E;
@@ -118,7 +118,7 @@
   --dotyk-nowy:48px;    /* nowe elementy od 16.10.2026 — próg kanonu v3 */
   --szyna:96px;         /* boczna szyna nawigacji na komputerze (≥1024 px) */
 }
-:root{--tlo:#F7F4EF; --karta:#EFECE6; --wnetrze:#F7F4EF; --tekst:#231F1E; --cichy:#6E655F; --linia:#CBC6C1; --linia-mocna:#6E655F; --akcent:#AE4D2A; --na-akcencie:#FFFFFF; --akcent-wcisniety:#8C3D21; --tlo-tekstowy:#E5E0D8; --kontekst:#D99B26; --na-kontekscie:#231F1E; --sukces:#3D5A45; --uwaga:#8A5A12; --blad:#9B3B33; --na-sygnale:#FFFFFF; --nieaktywny:#CBC6C1; --nieaktywny-tekst:#4A423E; --szkielet:#E5E0D8;}
+:root{--tlo:#F7F4EF; --karta:#EFECE6; --wnetrze:#F7F4EF; --tekst:#231F1E; --cichy:#6E655F; --linia:#CBC6C1; --linia-mocna:#6E655F; --akcent:#1F3A5F; --na-akcencie:#FFFFFF; --akcent-wcisniety:#162B47; --tlo-tekstowy:#E5E0D8; --kontekst:#D99B26; --na-kontekscie:#231F1E; --sukces:#3D5A45; --uwaga:#8A5A12; --blad:#9B3B33; --na-sygnale:#FFFFFF; --nieaktywny:#CBC6C1; --nieaktywny-tekst:#4A423E; --szkielet:#E5E0D8;}
 *{box-sizing:border-box}
 /* `hidden` MUSI wygrywać z klasą. Do 16.10.2026 `.ikona{display:inline-flex}`
    nadpisywała atrybut i przyciski „wstecz" i „dom" stały w pasku ZAWSZE —
@@ -353,7 +353,8 @@ button.stan-wiersz{cursor:pointer;grid-template-columns:24px minmax(0,1fr) auto 
 .miernik i{display:block;height:100%;background:var(--tekst);border-radius:var(--r)}
 .miernik.z-progiem::after{content:"";position:absolute;right:0;top:-4px;bottom:-4px;width:2px;background:var(--tekst)}
 .prog-podpis{grid-column:2 / -1;font-size:13px;color:var(--cichy)}
-.pulpit-sekcja{margin:24px 0 8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cichy)}
+/* `.wstep-kursu h2` (krój nagłówków, 28 px) przebijał tę klasę na „Wszystkie tematy” — stąd druga selekcja. */
+.pulpit-sekcja,.wstep-kursu h2.pulpit-sekcja{margin:24px 0 8px;font-family:var(--sans);font-size:13px;line-height:1.4;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cichy)}
 /* Jedno zaaranżowane wejście zamiast rozsianych mikroanimacji (§2a batonu):
    wiersze pulpitu pojawiają się po kolei, tylko CSS, wyłączone przy
    `prefers-reduced-motion` (reguła globalna na górze pliku). */
@@ -522,8 +523,44 @@ details.rozdzial[open]>summary{border-bottom:1px solid var(--linia);margin-botto
 .ramka p:last-child{margin-bottom:0}
 .ramka[data-ramka="zhali"]{background:transparent;border-left:4px solid var(--tekst);border-radius:0;padding:4px 0 4px 16px}
 .ramka[data-ramka="zhali"] p{font-style:italic}
-.ramka[data-ramka="zapamietaj"],.ramka[data-ramka="kryterium"]{background:var(--karta);border:2px solid var(--tekst)}
-.ramka[data-ramka="zapamietaj"] p,.ramka[data-ramka="kryterium"] p{font-size:17px;line-height:1.5;font-weight:600}
+.ramka[data-ramka="kryterium"]{background:var(--karta);border:2px solid var(--tekst)}
+.ramka[data-ramka="kryterium"] p{font-size:17px;line-height:1.5;font-weight:600}
+/* WSKAZÓWKA MISTRZA (DEC-284, 5B) — złota pszenica z tekstem w skórce, zdanie
+   krojem nagłówków, jak box z testera. Wszystko w środku w `na-kontekscie`,
+   bo `cichy` na pszenicy nie ma 4,5:1. */
+.ramka[data-ramka="zapamietaj"]{background:var(--kontekst);color:var(--na-kontekscie);border:0;border-radius:var(--r-karta);padding:20px}
+.ramka[data-ramka="zapamietaj"] .ramka-glowa{font-weight:700;letter-spacing:.1em}
+.ramka[data-ramka="zapamietaj"] p,.ramka[data-ramka="zapamietaj"] .zap-tekst{font-family:var(--serif);font-size:20px;line-height:1.35;font-weight:600}
+.ramka.zap-odslon[data-ramka="zapamietaj"] p.info{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--na-kontekscie)}
+.ramka[data-ramka="zapamietaj"] button.drugi{color:var(--na-kontekscie);border-color:var(--na-kontekscie)}
+.ramka[data-ramka="zapamietaj"] button.drugi:active{background:var(--tlo-tekstowy)}
+@media print{.ramka[data-ramka="zapamietaj"]{border:2px solid var(--na-kontekscie)}}  /* tło nie drukuje się domyślnie */
+/* KALKULATOR PIEKARSKI (DEC-284, 5B) — w rozdziałach o hydracji
+   (NARZEDZIA_ROZDZIALOW). Procenty od mąki, gramy na żywo, bez zapisu. */
+.kalk{margin:24px 0;padding:16px;background:var(--karta);border:1px solid var(--linia);border-radius:var(--r-karta);max-width:calc(var(--miara) + 34px)}
+@media (min-width:600px){.kalk{padding:24px}}
+.kalk-glowa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 16px}
+.kalk-glowa h4{margin:0;font-family:var(--serif);font-size:22px;font-weight:600}
+.kalk-presety{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.kalk-presety button{min-height:var(--dotyk);padding:0 14px;background:var(--wnetrze);color:var(--tekst);border:1px solid var(--linia);border-radius:var(--ab-r-sm);font:400 14px/1 var(--mono);cursor:pointer}
+.kalk-presety button[aria-pressed="true"]{background:var(--akcent);border-color:var(--akcent);color:var(--na-akcencie)}
+.kalk-pola{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.kalk-pole{display:flex;flex-direction:column;gap:6px;min-width:0}
+.kalk-pole.cale{grid-column:1 / -1}
+.kalk-pole label{font-size:13px;font-weight:600;color:var(--cichy)}
+.kalk-pole input[type=text]{width:100%;min-height:var(--dotyk-nowy);padding:0 12px;background:var(--wnetrze);color:var(--tekst);border:1px solid var(--linia-mocna);border-radius:var(--r);font:400 18px var(--mono)}
+.kalk-pole input[type=text]:focus-visible{outline:2px solid var(--akcent);outline-offset:1px}
+.kalk-pole input[type=range]{width:100%;min-height:32px;accent-color:var(--akcent)}
+.kalk table{width:100%;border-collapse:collapse;font-size:15px}
+.kalk td{padding:10px 4px;border-bottom:1px solid var(--linia)}
+.kalk td.l{text-align:right;font-family:var(--mono);white-space:nowrap}
+.kalk td.pct{color:var(--cichy);font-size:14px}
+.kalk td.g{font-size:18px}
+.kalk tr.razem td{font-weight:700;border-bottom:0}
+.kalk tr.razem td.g{color:var(--sukces);font-size:20px}
+.kalk p.kalk-wynik{margin:12px 0 0;font-size:14px;color:var(--cichy)}
+.kalk p.kalk-wynik strong{font-family:var(--mono);font-weight:400;color:var(--tekst)}
+@media print{.kalk{display:none}}
 .ramka[data-ramka="mechanizm"]{background:var(--wnetrze);border:1px solid var(--linia)}
 .ramka[data-ramka="uwaga"]{background:var(--karta);border:1px dashed var(--linia-mocna)}
 .ramka[data-ramka="bezpieczenstwo"]{background:var(--karta);border:1px solid var(--uwaga);border-left:6px solid var(--uwaga)}
@@ -48488,7 +48525,8 @@ function podzielPewnosc(tekst) {
    nie dane: wstawiane przez innerHTML elementu SVG. */
 const IKONY = {
   zhali: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-  zapamietaj: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+  /* Żarówka „Wskazówki mistrza” (DEC-284, z testera); do 03.12.2026 zakładka. */
+  zapamietaj: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
   mechanizm: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/>',
   porownanie: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
   poglebienie: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
@@ -49112,12 +49150,85 @@ function grafiki(idTomu, tytul, miejsce) {
 }
 const maGrafike = (idTomu, tytul) => grafiki(idTomu, tytul, 'tresc').length + grafiki(idTomu, tytul, 'mechanizm').length > 0;
 
+/* KALKULATOR PIEKARSKI (DEC-284, pytanie 5B, 03.12.2026) — z testera
+   palety. Procenty piekarskie od masy mąki → gramy, na żywo. Zakwas liczony
+   jako 100% hydracji (połowa mąki, połowa wody) w hydracji całkowitej. Nic nie
+   zapisuje (zero kluczy), nie ma cen. Stoi w rozdziałach z listy niżej —
+   test pilnuje, że każdy tytuł istnieje w materiałach dokładnie raz. */
+const NARZEDZIA_ROZDZIALOW = {
+  'Hydracja jako narzędzie, nie cel': 'kalkulator',
+  'Kiedy wysoka hydracja ma sens': 'kalkulator'
+};
+let licznikKalkulatorow = 0;
+function kalkulatorPiekarski() {
+  const n = ++licznikKalkulatorow;
+  const st = { maka: '1000', woda: '75', zakwas: '20', sol: '2' };
+  const doLiczby = (v) => { const x = parseFloat(String(v).replace(/\s/g, '').replace(',', '.')); return isFinite(x) && x >= 0 ? x : 0 };
+  const pl = (x, d = 0) => x.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const k = el('section', 'kalk');
+  k.setAttribute('aria-label', 'Kalkulator piekarski');
+  const g = el('div', 'kalk-glowa');
+  g.append(el('h4', '', 'Kalkulator piekarski'), el('span', 'cichy mini', 'procenty od masy mąki'));
+  k.append(g);
+  const presety = el('div', 'kalk-presety');
+  presety.setAttribute('role', 'group'); presety.setAttribute('aria-label', 'Szybki wybór ilości mąki');
+  const przyciski = [500, 1000, 5000].map((v) => {
+    const b = el('button', '', pl(v) + ' g'); b.type = 'button';
+    b.onclick = () => { st.maka = String(v); pola.maka.value = st.maka; licz() };
+    presety.append(b); return [v, b];
+  });
+  k.append(presety);
+  const siatka = el('div', 'kalk-pola');
+  const pola = {};
+  const pole = (klucz, etykieta, cale) => {
+    const w = el('div', 'kalk-pole' + (cale ? ' cale' : ''));
+    const id = `kalk${n}-${klucz}`;
+    const l = el('label', '', etykieta); l.htmlFor = id;
+    const i = el('input'); i.type = 'text'; i.id = id; i.inputMode = 'decimal'; i.autocomplete = 'off'; i.value = st[klucz];
+    i.oninput = () => { st[klucz] = i.value; licz() };
+    w.append(l, i); siatka.append(w); pola[klucz] = i;
+  };
+  pole('maka', 'Mąka (g)', true);
+  pole('zakwas', 'Zakwas %');
+  pole('sol', 'Sól %');
+  pole('woda', 'Woda %');
+  const wSuwak = el('div', 'kalk-pole cale');
+  const lSuwak = el('label'); lSuwak.htmlFor = `kalk${n}-hydracja`;
+  const suwak = el('input'); suwak.type = 'range'; suwak.id = `kalk${n}-hydracja`; suwak.min = '55'; suwak.max = '95'; suwak.step = '1';
+  suwak.oninput = () => { st.woda = suwak.value; pola.woda.value = suwak.value; licz() };
+  wSuwak.append(lSuwak, suwak); siatka.append(wSuwak);
+  k.append(siatka);
+  const tab = el('table'); tab.setAttribute('aria-label', 'Wynik przeliczenia');
+  const tb = el('tbody'); tab.append(tb); k.append(tab);
+  const wynik = el('p', 'kalk-wynik'); wynik.setAttribute('aria-live', 'polite'); k.append(wynik);
+  function licz() {
+    const F = doLiczby(st.maka), H = doLiczby(st.woda), L = doLiczby(st.zakwas), S = doLiczby(st.sol);
+    const woda = F * H / 100, zakwas = F * L / 100, sol = F * S / 100, razem = F + woda + zakwas + sol;
+    const hc = F + zakwas / 2 > 0 ? (woda + zakwas / 2) / (F + zakwas / 2) * 100 : 0;
+    przyciski.forEach(([v, b]) => b.setAttribute('aria-pressed', String(F === v)));
+    lSuwak.textContent = `Hydracja: ${pl(H, 1)}%`;
+    suwak.value = String(Math.min(95, Math.max(55, H)));
+    tb.replaceChildren();
+    [['Mąka', '100%', pl(F) + ' g'], ['Woda', pl(H, 1) + '%', pl(woda) + ' g'], ['Zakwas', pl(L, 1) + '%', pl(zakwas) + ' g'],
+      ['Sól', pl(S, 1) + '%', pl(sol, 1) + ' g'], ['Razem ciasto', pl(100 + H + L + S, 1) + '%', pl(razem) + ' g']].forEach((r, i) => {
+      const tr = el('tr', i === 4 ? 'razem' : '');
+      tr.append(el('td', '', r[0]), el('td', 'l pct', r[1]), el('td', 'l g', r[2]));
+      tb.append(tr);
+    });
+    wynik.replaceChildren(document.createTextNode('Hydracja całkowita (zakwas 100%): '), el('strong', '', pl(hc, 1) + '%'));
+  }
+  licz();
+  return k;
+}
+
 /* RAMKA — jeden komponent dla wszystkich wyróżników: ikona + słowo + własny
    obrys (CSS `[data-ramka]`). Klasy `nauka-*` zostają dla testów renderu
    i dla czytelności, które to pole. */
 const RAMKI = {
   zhali: { slowo: 'Z hali', klasa: 'nauka-wyrozniony nauka-zhali' },
-  zapamietaj: { slowo: 'Zapamiętaj', klasa: 'nauka-wyrozniony nauka-zapamietaj' },
+  /* Pole danych nazywa się dalej `zapamietaj` (kontrakt treści, sprawdz-akademie);
+     na ekranie od DEC-284 jest to „Wskazówka mistrza” w złotej ramce z testera. */
+  zapamietaj: { slowo: 'Wskazówka mistrza', klasa: 'nauka-wyrozniony nauka-zapamietaj' },
   mechanizm: { slowo: 'Jak to działa', klasa: 'mechanizm' },
   skrot: { slowo: 'W skrócie', klasa: 'skrot' },
   alterbake: { slowo: 'Z życia Alterbake', klasa: 'nauka-alterbake' },
@@ -49383,7 +49494,7 @@ function rysujMysli(cialo, karta, tom) {
 
   /* 3. Zapamiętaj — najpierw próba przypomnienia. */
   if (karta.zapamietaj) {
-    const r = ramka('zapamietaj', 'Zapamiętaj · najpierw spróbuj przypomnieć');
+    const r = ramka('zapamietaj');
     r.classList.add('zap-odslon', 'mysli-blok');
     r.append(el('p', 'info', 'Powiedz sobie w myślach jedną zasadę z tego rozdziału, potem odsłoń.'));
     const tekst = wstawTekst(el('p', 'zap-tekst'), jakZdanie(karta.zapamietaj));
@@ -49677,6 +49788,7 @@ function ekranTom() {
     const cialo = el('div', 'rozdzial-cialo');
     if (maMysli(karta)) {
       rysujMysli(cialo, karta, t);
+      if (NARZEDZIA_ROZDZIALOW[karta.tytul] === 'kalkulator') cialo.append(kalkulatorPiekarski());
       ramkaTekstu(cialo, 'alterbake', karta.alterbake);
       d.append(cialo);
       m.append(d);
@@ -49704,6 +49816,7 @@ function ekranTom() {
       r.append(ul);
       cialo.append(r);
     }
+    if (NARZEDZIA_ROZDZIALOW[karta.tytul] === 'kalkulator') cialo.append(kalkulatorPiekarski());
     ramkaTekstu(cialo, 'zapamietaj', zapamietaj);
     /* „Z życia Alterbake" — tylko wariant wewnętrzny niesie to pole.
        Publiczny generator zdejmuje je i przerywa budowę przy przecieku. */
