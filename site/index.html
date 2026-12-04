@@ -207,6 +207,10 @@ button.tekstowy,summary.tekstowy{min-height:var(--dotyk);padding:0 8px;backgroun
 .nadtytul{margin-bottom:8px;color:var(--cichy);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .profil-wiersz{display:grid;grid-template-columns:1fr 96px;align-items:center;gap:12px;padding:8px 0;font-size:15px}
 .profil-wiersz .pasek{margin-top:0}
+.ew-licznik{font-family:var(--mono);font-size:15px;margin:0 0 6px}
+.ew-kiedy .miernik{margin:0 0 12px}
+.ew-ostrzezenie{border-left:3px solid var(--uwaga);padding-left:12px}
+.ew-akcje{display:grid;gap:0}
 .ew-os{position:relative;height:18px;margin:0 90px 4px 0;font-size:13px;color:var(--cichy)}
 .ew-os span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .ew-wiersz{display:grid;grid-template-columns:1fr 84px;grid-template-areas:"nazwa delta" "svg svg";align-items:center;gap:2px 8px;padding:8px 0;border-top:1px solid var(--linia);font-size:15px}
@@ -1486,8 +1490,8 @@ figure.schemat figcaption::before{content:"Schemat · ";font-weight:600;color:va
 <text class="t-b" x="0" y="252" font-size="13">Rano: zero wolnej wody, ziarno miękkie.</text>
 </svg><figcaption>Wodę do soakera liczy się osobno dla każdego nasiona: len dostaje kilka razy więcej wody niż pestki dyni.</figcaption></figure></template>
 <script id="dane-kursu" type="application/json">{
-  "wersja": "2026-12-03",
-  "zbudowano": "2026-12-03",
+  "wersja": "2026-12-04",
+  "zbudowano": "2026-12-04",
   "sciezki": [
     {
       "id": "piekarz",
@@ -47957,9 +47961,11 @@ const KLUCZ_POSTEP = 'akademia_postep_v1';
 const KLUCZ_SCIEZKA = 'akademia_sciezka_v1';
 /* Wynik Profilu czytamy TYLKO — pisze go test potencjału, nie kurs. */
 const KLUCZ_PROFIL = 'akademia_work_profile_wyniki_v1';
-/* Ile modułów trzeba opanować, zanim ewaluacja ma sens. Patrz komentarz przy
-   przycisku w „Mój profil": chodzi o odstęp od pierwszego pomiaru wypełniony
-   NAUKĄ, nie o wysoką poprzeczkę. */
+/* Ile modułów warto opanować, zanim ewaluacja ma sens. Patrz komentarz przy
+   ekranie Ewaluacja (`ekranEwaluacja`): chodzi o odstęp od pierwszego pomiaru wypełniony
+   NAUKĄ, nie o wysoką poprzeczkę. Od 04.12.2026 (odpowiedź Piotra 1B) to
+   ZALECENIE, nie blokada: przycisk ewaluacji jest zawsze, a poniżej progu
+   stoi przy nim ostrzeżenie i licznik. */
 const PROG_EWALUACJI = 3;
 const PROG = 0.8;
 
@@ -50505,11 +50511,11 @@ function ekranProfil(m) {
   if (rekord.data) dalej.append(el('p', 'cichy mini', 'Wynik z dnia ' + String(rekord.data).slice(0, 10).split('-').reverse().join('.') + '. Zapisany wyłącznie w tej przeglądarce.'));
   m.append(dalej);
 
-  /* EWALUACJA PO NAUCE (16.09.2026). Przycisk pojawia się dopiero po
-     przerobieniu progu materiału — powtórka testu zaraz po pierwszym pomiarze
-     mierzyłaby szum i znajomość pytań, nie naukę. Próg jest celowo niski
-     (trzy opanowane moduły): to ma być zachęta po realnej pracy, nie odległa
-     nagroda. Sam test żyje w Profilu (`./test/index.html?ewaluacja=1` — plik wprost: serwer bez indeksów katalogów dałby odmowę), bo tam są
+  /* EWALUACJA PO NAUCE (16.09.2026, zmiana 04.12.2026). Powtórka testu zaraz
+     po pierwszym pomiarze mierzy głównie szum i znajomość pytań, nie naukę —
+     dlatego próg (trzy opanowane moduły). Do 04.12.2026 próg chował przycisk
+     i człowiek nie wiedział, że ewaluacja w ogóle istnieje (zgłoszenie
+     Piotra); dziś przycisk jest zawsze, a próg jest ostrzeżeniem z licznikiem. Sam test żyje w Profilu (`./test/index.html?ewaluacja=1` — plik wprost: serwer bez indeksów katalogów dałby odmowę), bo tam są
      stwierdzenia i punktacja — kurs ich nie dubluje. */
   const ew = el('div', 'karta');
   ew.append(el('h3', '', 'Sprawdź, czy coś się zmieniło'));
@@ -50595,7 +50601,7 @@ function ekranEwaluacja(m) {
   if (!rekord) {
     const k = el('div', 'karta');
     k.append(el('h3', '', 'Najpierw pierwszy pomiar'));
-    k.append(el('p', 'cichy', 'Nie ma z czym porównywać — w tej przeglądarce nie ma zapisanego wyniku Profilu. Zrób pełny Profil; ewaluacja i wykres otworzą się po nauce.'));
+    k.append(el('p', 'cichy', 'Nie ma z czym porównywać — w tej przeglądarce nie ma zapisanego wyniku Profilu. Zrób pełny Profil; po nauce wróć tu na ewaluację i wykres zmian.'));
     const a = el('a', 'przycisk-link'); a.href = './test/index.html'; a.textContent = 'Zrób Profil Alterbake →';
     k.append(a);
     m.append(k);
@@ -50604,15 +50610,32 @@ function ekranEwaluacja(m) {
 
   const postepNauki = postep();
   const opanowane = DANE.tomy.filter((t) => policzTom(t, postepNauki).stan === 'ok').length;
-  const kiedy = el('div', 'karta');
+  /* Odpowiedź Piotra 04.12.2026: 1B — przycisk zawsze, poniżej progu
+     z ostrzeżeniem; 2TAK — licznik i droga do modułów, które warto opanować.
+     Moduł opanowany = quiz na co najmniej PROG i wszystkie pytania CCP —
+     dlatego droga prowadzi do Postępu (ta sama reguła, `stan === 'ok'`),
+     a nie do Ścieżki, która liczy poziom od PROG_POZIOMU i bez CCP. */
+  const gotowe = opanowane >= PROG_EWALUACJI;
+  const doProgu = Math.min(opanowane, PROG_EWALUACJI);
+  const kiedy = el('div', 'karta ew-kiedy');
   kiedy.append(el('h3', '', 'Kiedy ją zrobić'));
-  if (opanowane >= PROG_EWALUACJI) {
-    kiedy.append(el('p', '', `Masz ${opanowane} opanowanych modułów — jest co sprawdzić. Powtórka zajmie kilka minut i zapisze się obok poprzedniego wyniku, nie zamiast niego.`));
-    const a = el('a', 'przycisk-link'); a.href = './test/index.html?ewaluacja=1'; a.textContent = 'Zrób ewaluację →';
-    kiedy.append(a);
+  const licznik = gotowe ? `Opanowane moduły: ${opanowane} (zalecane: ${PROG_EWALUACJI})` : `Opanowane moduły: ${opanowane}/${PROG_EWALUACJI}`;
+  kiedy.append(el('p', 'ew-licznik', licznik));
+  kiedy.append(pasekMiernika(Math.round((doProgu / PROG_EWALUACJI) * 100), licznik));
+  if (gotowe) {
+    kiedy.append(el('p', '', `Masz ${opanowane} ${liczba(opanowane, 'opanowany moduł', 'opanowane moduły', 'opanowanych modułów')} — jest co sprawdzić. Powtórka zajmie kilka minut i zapisze się obok poprzedniego wyniku, nie zamiast niego.`));
   } else {
-    kiedy.append(el('p', 'cichy', `Ewaluacja otworzy się po ${PROG_EWALUACJI} opanowanych modułach — masz ${opanowane}. Wcześniejsza powtórka zmierzyłaby głównie to, że znasz już pytania.`));
+    kiedy.append(el('p', 'ew-ostrzezenie', `Najlepiej zrobić ją po ${PROG_EWALUACJI} opanowanych modułach — masz ${opanowane}. Możesz ją zrobić już teraz, ale wczesna powtórka zmierzy głównie to, że znasz już pytania, a nie to, czego udało się nauczyć. Wynik zapisze się obok poprzedniego, nie zamiast niego.`));
   }
+  const akcje = el('div', 'ew-akcje');
+  const a = el('a', 'przycisk-link'); a.href = './test/index.html?ewaluacja=1'; a.textContent = 'Zrób ewaluację →';
+  akcje.append(a);
+  if (!gotowe) {
+    const bm = el('button', 'drugi', 'Pokaż moduły do opanowania');
+    bm.onclick = () => { widok = { nazwa: 'profil', karta: 'postep' }; rysuj() };
+    akcje.append(bm);
+  }
+  kiedy.append(akcje);
   m.append(kiedy);
 
   const w = el('div', 'karta');
