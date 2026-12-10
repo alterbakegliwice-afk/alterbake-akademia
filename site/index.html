@@ -1490,8 +1490,8 @@ figure.schemat figcaption::before{content:"Schemat · ";font-weight:600;color:va
 <text class="t-b" x="0" y="252" font-size="13">Rano: zero wolnej wody, ziarno miękkie.</text>
 </svg><figcaption>Wodę do soakera liczy się osobno dla każdego nasiona: len dostaje kilka razy więcej wody niż pestki dyni.</figcaption></figure></template>
 <script id="dane-kursu" type="application/json">{
-  "wersja": "2026-12-04",
-  "zbudowano": "2026-12-04",
+  "wersja": "2026-12-10",
+  "zbudowano": "2026-12-10",
   "sciezki": [
     {
       "id": "piekarz",
@@ -1690,6 +1690,12 @@ figure.schemat figcaption::before{content:"Schemat · ";font-weight:600;color:va
           "etykieta": "Rytm i organizacja sklepu",
           "tomy": [
             "tom-rytm-zmiany-w-sklepie"
+          ]
+        },
+        {
+          "etykieta": "Sprzedaż w sieci",
+          "tomy": [
+            "tom-post-i-rolka-ktore-sprzedaja-premiera-i-przedsprzedaz"
           ]
         },
         {
@@ -32694,6 +32700,691 @@ figure.schemat figcaption::before{content:"Schemat · ";font-weight:600;color:va
       ]
     },
     {
+      "id": "tom-post-i-rolka-ktore-sprzedaja-premiera-i-przedsprzedaz",
+      "nazwa": "Post i rolka, które sprzedają: premiera i przedsprzedaż",
+      "etykieta": "Post i rolka, które sprzedają: premiera i przedsprzedaż",
+      "dzial": "obsluga",
+      "sciezki": [
+        "sala"
+      ],
+      "intro": "Rolka zatrzymuje kciuk na sekundę. Sprzedaje dopiero wtedy, gdy w tej sekundzie pokaże prawdziwą cechę wyrobu, nazwie korzyść i da jedną drogę do zamówienia. Ten moduł uczy trzech schematów — AIDA, PAS i BAB — na jednym wypieku: chlebie na zakwasie z orzechami włoskimi i żurawiną, ogłaszanym jako premiera i sprzedawanym w przedsprzedaży. Daty i godziny w przykładach są przykładowe, nie bieżącą ofertą. Na koniec to, co w sieci pomija się najczęściej: osobne liczenie kliknięć i zamówień oraz sprawdzenie, czy zamówić da się na telefonie.",
+      "cele": [
+        "Rozpisać wyrób na cechę, korzyść i dowód, zanim powstanie pierwsze zdanie posta.",
+        "Ułożyć ten sam wypiek w trzech schematach: AIDA, PAS i BAB.",
+        "Pisać o odkładaniu zakupu i o dostępności faktem, bez straszenia i bez wymyślonych limitów.",
+        "Zamknąć ofertę kompletem i jednym krokiem: przy premierze co, cena, dzień, godzina i miejsce, a przy przedsprzedaży dodatkowo termin zamówienia i limit.",
+        "Używać wyłącznie prawdziwych opinii klientów, za ich zgodą.",
+        "Liczyć kliknięcia i zamówienia osobno, a przy dużym rozjeździe najpierw przejść ścieżkę zamówienia na telefonie."
+      ],
+      "karty": [
+        {
+          "tytul": "Cecha, korzyść, dowód — zanim napiszesz pierwsze zdanie",
+          "na_start": {
+            "pytanie": "Który podpis pod zdjęciem nowego chleba zrobi najwięcej roboty?",
+            "opcje": [
+              "„Najlepszy chleb w mieście, musisz spróbować!”",
+              "„Długo na zakwasie, więc kroi się i na śniadanie następnego dnia. Przekrój w rolce”",
+              "„Pyszny, chrupiący, rzemieślniczy, pieczony z sercem”"
+            ],
+            "poprawna": 1,
+            "mysl": 2,
+            "wyjasnienie": "Przymiotniki ma każdy profil i nic nie rozstrzygają. Cecha (zakwas), korzyść (kroi się następnego dnia) i dowód (przekrój) dają klientowi powód i coś do sprawdzenia."
+          },
+          "mysli": [
+            {
+              "teza": "Cecha mówi, czym wyrób jest, korzyść — co klient z tego ma, a dowód — dlaczego ma w to uwierzyć.",
+              "rozwiniecie": [
+                "„Prowadzony długo na zakwasie” to **cecha**. „Chleb z wigilijnego ranka kroi się jeszcze na świąteczne śniadanie” to **korzyść**. Przekrój pokazany w rolce albo kromka z poprzedniego dnia krojona obok świeżej to **dowód**.",
+                "Bez dowodu korzyść jest obietnicą, a obietnic w sieci jest tyle, że nikt ich nie czyta."
+              ]
+            },
+            {
+              "teza": "Przymiotnik bez dowodu nie sprzedaje, bo każdy profil piekarni używa tych samych.",
+              "rozwiniecie": [
+                "„Pyszny”, „wyjątkowy”, „z pasją” przewija się w ułamku sekundy, bo niczego nie rozstrzyga. Konkret, który klient sprawdzi w domu, działa jak przy ladzie: ustawia oczekiwanie, które wyrób spełni. Ta sama zasada co w module o doradzaniu — tylko klient czyta ją na ekranie."
+              ]
+            },
+            {
+              "teza": "Dowodem jest to, co widać i słychać na nagraniu, a nie to, co o nagraniu napiszesz.",
+              "rozwiniecie": [
+                "Trzask krojonej skórki, miękisz, który odbija po naciśnięciu, orzech w każdej kromce. Kamera pokazuje cechę, tekst nazywa korzyść. Odwrotnie — piękny tekst pod przypadkowym kadrem — nie dowodzi niczego."
+              ],
+              "hala": "Rolka z wypiekiem zaczyna się często od logo i muzyki, a chleb widać dopiero pod koniec. Ten sam materiał przycięty tak, że pierwszy jest nóż w skórce, mówi więcej bez jednego słowa."
+            },
+            {
+              "teza": "Jedna korzyść na publikację wystarczy, bo trzy naraz zlewają się w szum.",
+              "rozwiniecie": [
+                "Osoba przewijająca daje postowi mniej uwagi niż klient w kolejce. Wybierz korzyść pasującą do chwili: przed świętami — że chleb dotrwa do śniadania następnego dnia, w piątek — że czeka na sobotnie śniadanie. Resztę zostaw na następną rolkę. To umowa tego kursu, nie wynik badań."
+              ]
+            }
+          ],
+          "zapamietaj": "Cecha bez korzyści jest katalogiem, korzyść bez dowodu — obietnicą. Potrzebne są wszystkie trzy.",
+          "sprawdz": "IG-01"
+        },
+        {
+          "tytul": "AIDA na przekroju i skórce",
+          "na_start": {
+            "pytanie": "Rolka o nowym chlebie z orzechami. Co powinno być w pierwszej sekundzie?",
+            "opcje": [
+              "Plansza z logo i nazwą piekarni",
+              "Nóż wchodzący w skórkę i jej trzask",
+              "Lista składników, żeby było uczciwie"
+            ],
+            "poprawna": 1,
+            "mysl": 2,
+            "wyjasnienie": "Uwagę łapie ruch i dźwięk, a nie plansza. Nazwa i skład przychodzą później — gdy ktoś już patrzy i chce wiedzieć więcej."
+          },
+          "mysli": [
+            {
+              "teza": "AIDA to kolejność: uwaga, zainteresowanie, ochota, działanie — każdy krok ma własne zadanie i własny kadr.",
+              "rozwiniecie": [
+                "Schemat ma ponad sto lat i pochodzi z praktyki sprzedawców, nie z laboratorium. Przegląd badań nad reklamą nie potwierdził, że ludzie przechodzą te kroki równo po kolei (pewność B; Vakratsas i Ambler 1999).",
+                "Przydaje się więc jako lista kontrolna: czy nagranie ma czym zatrzymać, zaciekawić, zachęcić i co każe zrobić."
+              ]
+            },
+            {
+              "teza": "Uwagę łapie ruch i dźwięk wyrobu: nóż wchodzący w skórkę, trzask, para z przełamanego bochenka.",
+              "rozwiniecie": [
+                "Pierwsza sekunda nie jest miejscem na logo ani na powitanie. Ma tam być coś, czego nie pokaże zwykłe zdjęcie z katalogu. Skórka pękająca pod nożem robi to lepiej niż napis „NOWOŚĆ”."
+              ]
+            },
+            {
+              "teza": "Zainteresowanie budujesz przekrojem, bo przekrój pokazuje to, czego klient nie zobaczy przez torbę.",
+              "rozwiniecie": [
+                "Miękisz, rozłożenie orzechów i żurawiny, kolor kromki — o to samo pytają przy ladzie. Pokazane z bliska, w świetle dziennym, odpowiadają na pytanie, zanim padnie. Jedno zdanie nazywa, co widać: „żurawina w każdej kromce, nie tylko na wierzchu”."
+              ],
+              "hala": "Przekrój nagrany pod lampą nad ladą wychodzi żółty i płaski, a ten sam bochenek przy oknie pokazuje każdy orzech. Różnicę widać dopiero na ekranie telefonu, więc sprawdza się ją przed publikacją."
+            },
+            {
+              "teza": "Ochota bierze się z korzyści w życiu klienta, a nie z kolejnego zbliżenia chleba.",
+              "rozwiniecie": [
+                "Kromka z masłem przy świątecznym śniadaniu, chleb, który następnego ranka nadal się kroi. Tu wchodzi korzyść z poprzedniego rozdziału. Bez niej nagranie jest ładne, ale nie mówi, po co go kupić."
+              ]
+            },
+            {
+              "teza": "Działanie to jeden krok z kompletem danych: co, za ile, kiedy i gdzie kupić — albo do kiedy zamówić.",
+              "rozwiniecie": [
+                "Przykład całości (premiera): trzask skórki → przekrój z orzechami → „Kroi się jeszcze na śniadanie następnego dnia” → „Premiera w piątek: od 8:00 w sklepie, pierwsza partia 30 bochenków, [cena za bochenek]”. Bez zamawiania — to jest post premiery, nie przedsprzedaży.",
+                "Dwa wezwania naraz („napisz, zadzwoń albo wpadnij”) każą wybierać, a wybór odkłada decyzję."
+              ]
+            }
+          ],
+          "zapamietaj": "Skórka zatrzymuje, przekrój zaciekawia, korzyść zachęca, a jeden krok zamyka.",
+          "sprawdz": "IG-03"
+        },
+        {
+          "tytul": "PAS bez straszenia: odkładanie zakupu i niepewność",
+          "na_start": {
+            "pytanie": "Przedsprzedaż świątecznego chleba. Które zdanie to uczciwy PAS?",
+            "opcje": [
+              "„Ostatnia szansa! Kto nie zamówi, zostanie bez chleba!”",
+              "„W Wigilię rano jest kolejka, chleby z orzechami schodzą do południa. Zamów do 21 grudnia”",
+              "„Nie ryzykuj świąt bez chleba — zamów, zanim będzie za późno”"
+            ],
+            "poprawna": 1,
+            "mysl": 2,
+            "wyjasnienie": "Problem i konsekwencja są tu faktami, które klient zna z własnej kolejki, a rozwiązanie ma datę. Pozostałe dwa zdania naciskają strachem i nie mówią, do kiedy ani jak zamówić."
+          },
+          "mysli": [
+            {
+              "teza": "PAS to problem, konsekwencja i rozwiązanie, a problem ma być prawdziwy i znany klientowi z własnego doświadczenia.",
+              "rozwiniecie": [
+                "Przy pieczywie są dwa takie problemy: odkładanie zakupu na ostatnią chwilę i niepewność, czy wyrób jeszcze będzie. Klient zna oba, bo sam stał w przedświątecznej kolejce. Nie trzeba ich wymyślać ani podkręcać. Schemat pochodzi z praktyki copywriterów, nie z badań."
+              ]
+            },
+            {
+              "teza": "Konsekwencję opisujesz spokojnym faktem, nie groźbą.",
+              "rozwiniecie": [
+                "„W Wigilię od rana jest kolejka, a chleby z orzechami schodzą do południa” to fakt, który klient może sprawdzić. „Zostaniesz bez chleba na święta!” to straszenie. Fakt pomaga zdecydować, groźba popycha — a popychanie klient pamięta przy następnym poście. Takie zdanie piszesz tylko wtedy, gdy u ciebie naprawdę tak jest."
+              ]
+            },
+            {
+              "teza": "Rozwiązanie zdejmuje niepewność: bochenek odłożony na konkretny dzień, w konkretnym miejscu.",
+              "rozwiniecie": [
+                "Przedsprzedaż odpowiada wprost na oba problemy. Odkładanie przestaje kosztować, bo termin zamówienia jest znany, a niepewność znika, bo wyrób czeka.",
+                "Przykład całości: „Co roku w Wigilię rano kolejka sięga drzwi, a chleby z orzechami i żurawiną schodzą do południa. Zamów do 21 grudnia przez formularz w profilu — w Wigilię od 7:00 odbierzesz go z osobnej półki, bez kolejki. 30 bochenków, [cena za bochenek]”."
+              ]
+            },
+            {
+              "teza": "Ograniczenie podajesz tylko wtedy, gdy jest prawdziwe, i tylko liczbą, która naprawdę obowiązuje.",
+              "rozwiniecie": [
+                "„Na Wigilię pieczemy 30 bochenków na zamówienia” działa, bo jest sprawdzalne i pomaga zaplanować. Licznik, który co rano wraca do „ostatnich sztuk”, klienci wyłapują szybko. Przepisy o nieuczciwych praktykach rynkowych zakazują też fałszywego twierdzenia, że oferta będzie dostępna tylko bardzo krótko."
+              ],
+              "hala": "Gdy limit się wyczerpie, ogłoś to tak samo głośno jak start przedsprzedaży. Post bez tej informacji zbiera zamówienia, których nikt nie upiecze."
+            }
+          ],
+          "zapamietaj": "Problem z życia klienta, konsekwencja jako fakt, rozwiązanie z datą. Groźby i fałszywe liczniki odpadają.",
+          "sprawdz": "IG-05"
+        },
+        {
+          "tytul": "BAB: przed, po i droga — wygoda ustalonego odbioru",
+          "na_start": {
+            "pytanie": "Post BAB o przedsprzedaży chleba z orzechami. Które zdanie należy do części „po”?",
+            "opcje": [
+              "„Wchodzisz w Wigilię, chleb czeka zapakowany, płacisz i wychodzisz”",
+              "„Zamówienie przez formularz w profilu, płatność przy odbiorze”",
+              "„Prowadzimy go długo na zakwasie i pieczemy na kamieniu”"
+            ],
+            "poprawna": 0,
+            "mysl": 2,
+            "wyjasnienie": "„Po” to obraz życia klienta, gdy problem zniknął. Formularz to droga, a zakwas i kamień to cecha wyrobu — obie są potrzebne, ale w innym miejscu posta."
+          },
+          "mysli": [
+            {
+              "teza": "BAB pokazuje dwa obrazy z życia klienta, przed i po, a potem drogę między nimi.",
+              "rozwiniecie": [
+                "Przed: Wigilia rano, kolejka do drzwi i nerwowe liczenie, czy coś jeszcze zostało. Po: wchodzisz, podajesz nazwisko i wychodzisz z bochenkiem. Droga: zamówienie do 21 grudnia przez formularz. To też schemat praktyków, nie wynik badań."
+              ]
+            },
+            {
+              "teza": "Obraz „po” ma być zwyczajny i wiarygodny, nie idealny.",
+              "rozwiniecie": [
+                "„Spokojne święta pełne radości” niczego konkretnego nie obiecuje. „Chleb czeka zapakowany, płacisz i wychodzisz” obiecuje coś, co da się dowieźć. Klient, który dostanie dokładnie to, wróci przy następnej przedsprzedaży.",
+                "Przykład całości: „Zamiast stać w wigilijnej kolejce i liczyć, czy coś zostało — wchodzisz, chleb z orzechami czeka z Twoim nazwiskiem. Zamów do 21 grudnia w formularzu w profilu, odbiór w Wigilię od 7:00 w sklepie. 30 bochenków, [cena za bochenek]”."
+              ]
+            },
+            {
+              "teza": "Droga to najkrótsza część posta i najczęściej najsłabsza.",
+              "rozwiniecie": [
+                "Wszystkie trzy schematy kończą się tym samym: jednym krokiem z terminem, dniem i miejscem odbioru. Jeśli po przeczytaniu klient musi pytać „a gdzie i do kiedy?”, drogi nie ma. Pytania w wiadomościach są tu najlepszym licznikiem braków."
+              ],
+              "hala": "Jeśli w dniu odbioru przy ladzie powtarza się pytanie „to do której mogę przyjść?”, godzina odbioru zniknęła gdzieś między postem a formularzem."
+            },
+            {
+              "teza": "Ten sam wypiek w trzech schematach to trzy różne posty, nie trzy wersje jednego zdania.",
+              "rozwiniecie": [
+                "AIDA prowadzi przez skórkę i przekrój, PAS przez kolejkę i niepewność, BAB przez spokojny odbiór. Wybierasz według tego, co klient myśli w danej chwili: przy premierze — AIDA, w ostatnich dniach przed końcem zamówień — PAS, dla stałych klientów — BAB. To podpowiedź kursu, nie reguła."
+              ]
+            }
+          ],
+          "zapamietaj": "Przed i po mają być obrazami z życia klienta, a droga — jednym krokiem z terminem.",
+          "sprawdz": "IG-07"
+        },
+        {
+          "tytul": "Premiera i przedsprzedaż: komplet, opinie, prawdziwe limity",
+          "na_start": {
+            "pytanie": "Klientka napisała w prywatnej wiadomości, że chleb z orzechami był najlepszy w tym roku. Czy wrzucasz to do relacji?",
+            "opcje": [
+              "Tak — napisała do profilu firmy, więc to publiczne",
+              "Tak — wystarczy zamazać jej imię na zrzucie ekranu",
+              "Najpierw pytasz, czy się zgadza i jak ją podpisać"
+            ],
+            "poprawna": 2,
+            "mysl": 3,
+            "wyjasnienie": "Wiadomość prywatna zostaje prywatna, dopóki autorka nie powie inaczej. Pytanie o zgodę i o podpis (imię, inicjał albo nic) daje jej wybór i zamyka sprawę."
+          },
+          "mysli": [
+            {
+              "teza": "Premiera potrzebuje kompletu: co, cena, dzień, godzina i miejsce, a przedsprzedaż dodatkowo terminu zamówienia i limitu z planu produkcji.",
+              "rozwiniecie": [
+                "Brak jednego elementu zamienia post w pytanie, które klient musi zadać sam — a wielu nie zada i po prostu przewinie. Komplet piszesz w tej samej kolejności w każdej ofercie, żeby stały klient wiedział, gdzie patrzeć."
+              ]
+            },
+            {
+              "teza": "Premiera ogłasza, kiedy wyrób pojawi się na półce, a przedsprzedaż zbiera zamówienia, zanim go upieczesz.",
+              "rozwiniecie": [
+                "Premiera: „od piątku w sklepie, pierwsza partia rano”. Przedsprzedaż: „zamów do 21 grudnia, odbierz w Wigilię”. Pomieszane w jednym poście dają klientów, którzy przychodzą po chleb zamówiony przez innych. Jeden post — jeden tryb."
+              ]
+            },
+            {
+              "teza": "Opinia klienta jest najmocniejszym dowodem, pod warunkiem że jest prawdziwa i użyta za jego zgodą.",
+              "rozwiniecie": [
+                "Cytujesz dosłownie, z podpisem, który klient wybrał sam. Opinii się nie poprawia, nie skleja z kilku i nie wymyśla „na start”. Zmyślona albo przerobiona recenzja wprowadza w błąd, a do wyjścia na jaw wystarczy jeden zrzut ekranu."
+              ]
+            },
+            {
+              "teza": "Termin i limit w poście są zobowiązaniem, więc bierzesz je z planu produkcji, a nie z pamięci.",
+              "rozwiniecie": [
+                "Zanim opublikujesz, potwierdź z produkcją, ile sztuk i na który dzień da się upiec. Limit w poście ma być tą samą liczbą, którą ma produkcja, a zamówienia zamykasz, gdy się wyczerpie. Daty w tym module są przykładowe."
+              ],
+              "hala": "Post obiecuje odbiór od 6:00, a pierwszy wypiek wychodzi z pieca o 6:45. Taki rozjazd wychodzi przy ladzie, gdy pierwsi klienci stoją po chleb, którego jeszcze nie ma."
+            }
+          ],
+          "zapamietaj": "Komplet danych, jeden tryb, prawdziwa opinia za zgodą i limit zgodny z planem produkcji.",
+          "sprawdz": "IG-09"
+        },
+        {
+          "tytul": "Kliknięcia to nie zamówienia: najpierw sprawdź ścieżkę",
+          "na_start": {
+            "pytanie": "Po rolce 40 osób kliknęło link do zamówień, a przyszły 2 zamówienia. Od czego zaczynasz?",
+            "opcje": [
+              "Nagrywasz nową rolkę, bo ta nie przekonała",
+              "Przechodzisz zamówienie na telefonie, bez logowania",
+              "Dorzucasz rabat, żeby domknąć resztę"
+            ],
+            "poprawna": 1,
+            "mysl": 2,
+            "wyjasnienie": "40 kliknięć znaczy, że rolka zadziałała: ludzie chcieli zamówić. Zgubiło ich to, co było po kliknięciu — i to sprawdza się jako pierwsze."
+          },
+          "mysli": [
+            {
+              "teza": "Kliknięcia mierzą, czy post zaciekawił, a zamówienia — czy dało się kupić.",
+              "rozwiniecie": [
+                "To dwie liczby i każda odpowiada na inne pytanie. Kliknięcia bierzesz ze statystyk linku albo profilu, zamówienia z formularza albo zeszytu zamówień. Polubienia i wyświetlenia mówią o zasięgu, nie o sprzedaży."
+              ]
+            },
+            {
+              "teza": "Dużo kliknięć i mało zamówień wskazuje najpierw na ścieżkę zamówienia, nie na rolkę.",
+              "rozwiniecie": [
+                "Przy 40 kliknięciach i 2 zamówieniach rolka zrobiła swoje. Gubi to, co jest potem: formularz wymagający logowania, strona nieczytelna na telefonie, brak godziny odbioru, link prowadzący na stronę główną. Kto zmienia wtedy nagranie, poprawia część, która działała."
+              ]
+            },
+            {
+              "teza": "Ścieżkę sprawdzasz tak, jak przejdzie ją klient: na telefonie, na danych komórkowych, w przeglądarce bez logowania.",
+              "rozwiniecie": [
+                "Kliknij link z posta i złóż zamówienie do końca. Zapisz, ile było kroków i gdzie trzeba było czegoś szukać. Każde logowanie, każda informacja do odnalezienia i każde pole, które wygląda na obowiązkowe, choć nie jest, to miejsce, w którym ktoś rezygnuje."
+              ],
+              "hala": "Kto sprawdza formularz na komputerze w sklepie, jest zalogowany i zna adres. Klient z telefonu nie jest i nie zna — dlatego test robi się na cudzym, czystym telefonie albo w oknie prywatnym."
+            },
+            {
+              "teza": "Rabat dorzucony po słabym wyniku zaciera to, czego mogłeś się dowiedzieć.",
+              "rozwiniecie": [
+                "Jeśli po rabacie zamówień przybędzie, nie wiesz, czy pomogła cena, czy poprawiona ścieżka. Zmieniaj jedną rzecz naraz i patrz na obie liczby. O cenie i rabacie decyduje osoba, która ustala ceny, a nie wynik jednej rolki."
+              ]
+            },
+            {
+              "teza": "Mało kliknięć to sygnał o samym poście: pierwszej sekundzie, korzyści albo kroku.",
+              "rozwiniecie": [
+                "Dopiero gdy ścieżka działa, a kliknięć jest mało, wracasz do treści. Sprawdzasz pierwszą sekundę, jedną korzyść i jeden krok — czyli to, czego uczą poprzednie rozdziały."
+              ]
+            }
+          ],
+          "zapamietaj": "Dwie liczby osobno. Dużo kliknięć, mało zamówień — przejdź zamówienie na telefonie, zanim ruszysz rolkę.",
+          "sprawdz": "IG-11"
+        }
+      ],
+      "wyczucie": [
+        {
+          "zmysl": "Słuch",
+          "opis": "Nagraj krojenie skórki z bliska, bez muzyki. Jeśli przy odsłuchu nie słychać trzasku, skórka zmiękła albo telefon stał za daleko. Kręć bochenek wystudzony, ale z tego samego dnia.",
+          "porownanie": "trzask skórki, nie podkład muzyczny"
+        },
+        {
+          "zmysl": "Wzrok",
+          "opis": "Przekrój pokazuj w świetle dziennym, na matowym tle. Obejrzyj nagranie na telefonie przy pełnej i przyciemnionej jasności: czy wciąż widać orzechy, żurawinę i strukturę miękiszu.",
+          "porownanie": "ekran telefonu klienta, nie monitor"
+        },
+        {
+          "zmysl": "Dotyk",
+          "opis": "Naciśnij miękisz kromki przy kamerze i puść. Odbicie pokazuje świeżość lepiej niż słowo „świeży” — i klient sprawdzi je w domu tym samym palcem.",
+          "porownanie": "odbicie miękiszu, nie przymiotnik"
+        }
+      ],
+      "parametry": [
+        {
+          "nazwa": "Pierwsza sekunda rolki",
+          "wartosc": "ruch i dźwięk wyrobu: nóż, skórka, przekrój",
+          "uwaga": "Praktyka twórców, nie zmierzona — sprawdź w statystykach własnego profilu, w którym miejscu widzowie odpadają."
+        },
+        {
+          "nazwa": "Korzyści w jednej publikacji",
+          "wartosc": "jedna",
+          "uwaga": "Umowa tego kursu, nie wynik badań. Druga korzyść idzie do następnej rolki."
+        },
+        {
+          "nazwa": "Wezwanie do działania",
+          "wartosc": "jeden krok: kiedy i gdzie kupić albo do kiedy zamówić i gdzie odebrać",
+          "uwaga": "Dwa kanały zamówienia w jednym poście każą wybierać. Pytania w wiadomościach pokazują, czego w kroku brakuje."
+        },
+        {
+          "nazwa": "Komplet oferty",
+          "wartosc": "premiera: co · cena · dzień i godzina · miejsce; przedsprzedaż: co · cena · termin zamówienia · dzień i godzina odbioru · miejsce · limit",
+          "uwaga": "Ta sama kolejność w każdej ofercie. Przy premierze limit podajesz, gdy pierwsza partia jest ograniczona. Termin i limit z planu produkcji."
+        },
+        {
+          "nazwa": "Liczby do śledzenia",
+          "wartosc": "kliknięcia i zamówienia, osobno",
+          "uwaga": "Polubienia i wyświetlenia mówią o zasięgu. Duży rozjazd kliknięć i zamówień kieruje najpierw do ścieżki zamówienia."
+        }
+      ],
+      "procedura": [
+        {
+          "krok": "1. Ustal z produkcją liczbę sztuk i dzień odbioru",
+          "opis": "Zanim cokolwiek nagrasz, wiesz, ile bochenków powstanie, na który dzień i do kiedy przyjmujesz zamówienia.",
+          "uwaga": "Limit w poście to liczba z planu, nie z wyczucia."
+        },
+        {
+          "krok": "2. Rozpisz cechę, korzyść i dowód",
+          "opis": "Jedna cecha wyrobu, jedna korzyść w życiu klienta, jeden dowód, który da się nagrać.",
+          "uwaga": "Jeśli dowodu nie da się pokazać, wybierz inną korzyść."
+        },
+        {
+          "krok": "3. Wybierz schemat do chwili",
+          "opis": "Premiera — AIDA, ostatnie dni przed końcem zamówień — PAS, stali klienci i wygoda odbioru — BAB.",
+          "uwaga": "Jeden post, jeden schemat, jeden tryb: premiera albo przedsprzedaż."
+        },
+        {
+          "krok": "4. Nagraj dowód, potem dopisz tekst",
+          "opis": "Pierwsza sekunda: ruch i dźwięk wyrobu. Tekst nazywa korzyść, nie powtarza tego, co widać.",
+          "uwaga": "Sprawdź nagranie na telefonie, nie na komputerze."
+        },
+        {
+          "krok": "5. Zamknij komplet i jeden krok",
+          "opis": "Premiera: co, cena, dzień, godzina, miejsce. Przedsprzedaż: co, cena, termin zamówienia, dzień i godzina odbioru, miejsce, limit. Stała kolejność, na końcu jedno wezwanie.",
+          "uwaga": "Opinię klienta dodajesz tylko dosłowną i za zgodą."
+        },
+        {
+          "krok": "6. Przejdź zamówienie na telefonie przed publikacją",
+          "opis": "Link z posta, dane komórkowe, przeglądarka bez logowania, zamówienie złożone do końca.",
+          "uwaga": "Każde miejsce, w którym musiałeś czegoś szukać, poprawiasz przed publikacją."
+        },
+        {
+          "krok": "7. Licz kliknięcia i zamówienia osobno",
+          "opis": "Zapisuj obie liczby codziennie przez cały czas przedsprzedaży. Po wyczerpaniu limitu ogłoś koniec zamówień.",
+          "uwaga": "Zmieniaj jedną rzecz naraz, żeby wiedzieć, co zadziałało."
+        }
+      ],
+      "bledy": [
+        {
+          "objaw": "Dużo kliknięć, prawie zero zamówień",
+          "przyczyna": "Rolka zaciekawiła, ale ścieżka gubi ludzi: logowanie, strona nieczytelna na telefonie, link na stronę główną, brak godziny odbioru.",
+          "korekta": "Przejdź zamówienie na telefonie, na danych komórkowych i bez logowania. Popraw ścieżkę, zanim ruszysz nagranie."
+        },
+        {
+          "objaw": "Pod postem pytania „ile kosztuje?” i „kiedy odbiór?”",
+          "przyczyna": "W ofercie brakuje kompletu, więc klient musi pytać — a większość nie zapyta, tylko przewinie.",
+          "korekta": "Dopisz cenę, termin, dzień i godzinę odbioru, miejsce i limit w stałej kolejności."
+        },
+        {
+          "objaw": "Klienci przychodzą po chleb z przedsprzedaży bez zamówienia",
+          "przyczyna": "Jeden post mieszał premierę z przedsprzedażą i nie było jasne, czy wyrób trafi na półkę.",
+          "korekta": "Jeden post — jeden tryb. Przy przedsprzedaży napisz wprost, ile sztuk trafi do wolnej sprzedaży, jeśli w ogóle."
+        },
+        {
+          "objaw": "Komentarze o „znowu ostatnich sztukach”",
+          "przyczyna": "Limit nie miał pokrycia w produkcji albo licznik wracał co rano do tej samej liczby. Klient wyłapuje to szybko i przestaje wierzyć także prawdziwym limitom.",
+          "korekta": "Podawaj wyłącznie liczbę z planu produkcji i ogłaszaj wyczerpanie tak samo głośno jak start."
+        },
+        {
+          "objaw": "Klientka pyta, skąd jej wiadomość w relacji",
+          "przyczyna": "Opinia z prywatnej wiadomości użyta bez pytania o zgodę.",
+          "korekta": "Zdejmij, przeproś i od tej pory pytaj przed publikacją, także o podpis: imię, inicjał albo nic."
+        },
+        {
+          "objaw": "Ładne nagranie, mało kliknięć",
+          "przyczyna": "Pierwsza sekunda to logo albo powitanie, a w tekście kilka korzyści naraz albo żadna.",
+          "korekta": "Zacznij od ruchu i dźwięku wyrobu, nazwij jedną korzyść i zakończ jednym krokiem."
+        },
+        {
+          "objaw": "Zamówień więcej, niż da się upiec",
+          "przyczyna": "Limit nieuzgodniony z produkcją albo zamówienia otwarte po jego wyczerpaniu.",
+          "korekta": "Ustal limit z produkcją przed publikacją i zamknij zamówienia, gdy się wyczerpie."
+        }
+      ],
+      "checklista": [
+        "Liczba sztuk, termin zamówień i dzień odbioru potwierdzone z produkcją.",
+        "Cecha, korzyść i dowód wypisane przed nagraniem.",
+        "Pierwsza sekunda to ruch i dźwięk wyrobu, nie logo.",
+        "Jeden schemat, jeden tryb (premiera albo przedsprzedaż), jedna korzyść.",
+        "Komplet: premiera — co, cena, dzień, godzina, miejsce; przedsprzedaż — także termin zamówienia i limit.",
+        "Jeden krok na końcu, bez dwóch kanałów naraz.",
+        "Opinia klienta dosłowna i za zgodą; limit prawdziwy, bez gróźb.",
+        "Zamówienie przetestowane na telefonie, bez logowania.",
+        "Kliknięcia i zamówienia zapisywane osobno; wyczerpanie limitu ogłoszone."
+      ],
+      "powiazania": [
+        "Lada: doradzanie i witryna",
+        "Obsługa i sprzedaż",
+        "Rytm zmiany w sklepie"
+      ],
+      "cwiczenie": {
+        "tytul": "Popraw post przedsprzedaży i przejdź ścieżkę",
+        "kroki": [
+          "Post do poprawy: „Nasz wyjątkowy chleb z orzechami — nowość na święta! Pyszny, chrupiący, z sercem. Ostatnie sztuki, nie przegap! Pisz, dzwoń albo wpadnij!”",
+          "To post przedsprzedaży: wypisz, czego brakuje do kompletu — co, cena, termin zamówienia, dzień i godzina odbioru, miejsce, limit.",
+          "Zaznacz przymiotniki bez dowodu, groźbę i miejsca, gdzie są dwa albo trzy wezwania naraz.",
+          "Napisz post od nowa w jednym schemacie (AIDA, PAS albo BAB), z jedną korzyścią i jednym krokiem.",
+          "Porównaj z odpowiedzią (PAS): „W Wigilię rano kolejka sięga drzwi, a chleby z orzechami i żurawiną schodzą do południa. Na Wigilię pieczemy 30 bochenków na zamówienia, [cena za bochenek]. Zamów do 21 grudnia przez formularz w profilu, odbiór w Wigilię od 7:00 w sklepie, z osobnej półki”. Daty, godzina i liczba są przykładowe; zdanie o kolejce tylko wtedy, gdy u ciebie jest prawdziwe.",
+          "Przejdź ścieżkę zamówienia z linku na swoim telefonie, na danych komórkowych, w oknie prywatnym. Zapisz liczbę kroków i każde miejsce, w którym czegoś szukałeś."
+        ],
+        "kryterium": "Twój post ma komplet sześciu danych przedsprzedaży, jedną korzyść, jeden krok, zero przymiotników bez dowodu i zero gróźb, a zapis ścieżki podaje liczbę kroków i przynajmniej jedno miejsce do poprawy albo potwierdza, że takiego nie ma."
+      },
+      "mosty": [
+        {
+          "do": "Lada: doradzanie i witryna",
+          "mechanizm": "oczekiwanie-ksztaltuje-odbior",
+          "tekst": "Post ustawia oczekiwanie tak samo jak zdanie przy ladzie: przymiotnik podnosi je w nieznaną stronę, konkret — tam, gdzie wyrób je spełni. Lada uczy tego w rozmowie, ten tom na ekranie telefonu.",
+          "kierunek": "jednostronny",
+          "doId": "tom-lada-doradzanie-i-witryna"
+        },
+        {
+          "do": "Komunikacja w zespole",
+          "mechanizm": "uwaga-jako-zasob",
+          "tekst": "Przewijający daje postowi mniej uwagi niż klient w kolejce, więc jedna korzyść i jeden krok to ta sama zasada co „jedna rzecz naraz” w przekazie dla zespołu.",
+          "kierunek": "jednostronny",
+          "doId": "tom-komunikacja-w-zespole"
+        },
+        {
+          "do": "Ewaluacja własnego rozwoju",
+          "mechanizm": "zapis-zamiast-pamieci",
+          "tekst": "Kliknięcia i zamówienia zapisane codziennie mówią więcej niż wrażenie, że „chyba schodzi”. Ewaluacja rozwoju uczy tej samej dyscypliny: zapis blisko zdarzenia zamiast pamięci po fakcie.",
+          "kierunek": "jednostronny",
+          "doId": "tom-ewaluacja-wlasnego-rozwoju"
+        }
+      ],
+      "pojecia": [
+        {
+          "id": "zakwas",
+          "termin": "zakwas",
+          "kategoria": "Zakwas i fermentacja",
+          "znaczenie": "Żywa kultura bakterii kwasu mlekowego i dzikich drożdży utrzymywana na mące i wodzie. Nie jest składnikiem, tylko hodowlą: ma rytm karmienia, szczyt aktywności i stan zdrowia, który się czyta zapachem i przyrostem.",
+          "aliasy": [
+            "zakwasu",
+            "zakwasie",
+            "zakwasem"
+          ]
+        }
+      ],
+      "pytania": [
+        {
+          "id": "IG-02",
+          "poziom": "JUNIOR",
+          "typ": "jednokrotny",
+          "ccp": false,
+          "pytanie": "Co w rolce jest dowodem, że chleb długo trzyma wilgoć?",
+          "opcje": [
+            "Napis „świeży przez wiele dni” na planszy",
+            "Kromka z poprzedniego dnia krojona obok świeżej",
+            "Muzyka i zbliżenie na logo piekarni",
+            "Hasło „rzemieślniczy” w opisie posta"
+          ],
+          "poprawne": [
+            1
+          ],
+          "wyjasnienie": "Napis i hasło są twierdzeniem, które każdy może napisać. Kromka z poprzedniego dnia, krojona obok świeżej, pokazuje to samo bez słowa i daje klientowi coś, co sprawdzi u siebie."
+        },
+        {
+          "id": "IG-04",
+          "poziom": "SAMODZIELNY",
+          "typ": "jednokrotny",
+          "ccp": false,
+          "pytanie": "Co mówią badania o kolejności kroków AIDA?",
+          "opcje": [
+            "Ludzie przechodzą je równo, krok po kroku",
+            "Kolejność zależy wyłącznie od długości rolki",
+            "Działa tylko w reklamie telewizyjnej",
+            "Nie potwierdziły, że kroki idą równo po kolei"
+          ],
+          "poprawne": [
+            3
+          ],
+          "wyjasnienie": "Przegląd badań nad reklamą znalazł słabe poparcie dla tego, że odbiorcy przechodzą te kroki po kolei. Schemat przydaje się jako lista kontrolna nagrania: czym zatrzymać, zaciekawić, zachęcić i co każe zrobić."
+        },
+        {
+          "id": "IG-06",
+          "poziom": "MENTOR",
+          "typ": "jednokrotny",
+          "ccp": false,
+          "pytanie": "Na Wigilię pieczecie 30 bochenków na zamówienia. Kiedy wolno napisać w poście o „ostatnich sztukach”?",
+          "opcje": [
+            "Gdy według listy zamówień zostało naprawdę kilka",
+            "Zawsze w ostatnim dniu przedsprzedaży",
+            "Gdy post ma mało kliknięć i trzeba go ożywić",
+            "Codziennie rano, żeby przypomnieć o ofercie"
+          ],
+          "poprawne": [
+            0
+          ],
+          "wyjasnienie": "Informacja o ostatnich sztukach ma pokrycie tylko wtedy, gdy wynika z listy zamówień i planu. Użyta dla ożywienia posta albo codziennie jest fałszywym limitem: klienci go wyłapują, a taka informacja może też wprowadzać ich w błąd."
+        },
+        {
+          "id": "IG-08",
+          "poziom": "MENTOR",
+          "typ": "jednokrotny",
+          "ccp": false,
+          "pytanie": "Na kilka dni przed końcem zamówień chcesz przypomnieć o przedsprzedaży osobom, które wciąż zwlekają. Który schemat pasuje najlepiej?",
+          "opcje": [
+            "PAS — odkładanie zakupu i niepewność to problem",
+            "AIDA — bo nadaje się do każdej premiery",
+            "BAB — bo pokazuje skład i proces wypieku",
+            "Żaden — przypomnienie nie wymaga schematu"
+          ],
+          "poprawne": [
+            0
+          ],
+          "wyjasnienie": "Ktoś, kto odkłada zamówienie, ma problem, który PAS nazywa wprost: ryzyko kolejki i braku wyrobu. AIDA najlepiej służy premierze, a BAB pokazuje wygodę odbioru stałym klientom; skład i proces to cechy, nie schemat."
+        },
+        {
+          "id": "IG-10",
+          "poziom": "SAMODZIELNY",
+          "typ": "jednokrotny",
+          "ccp": false,
+          "pytanie": "Klient chwali chleb w komentarzu pod postem i podpisuje się imieniem. Jak użyć tej opinii w relacji?",
+          "opcje": [
+            "Przepisać i skrócić, żeby lepiej brzmiała",
+            "Połączyć z dwiema innymi w jeden mocny cytat",
+            "Zapytać o zgodę i zacytować dosłownie",
+            "Dopisać szczegóły, których klient nie podał"
+          ],
+          "poprawne": [
+            2
+          ],
+          "wyjasnienie": "Opinia jest dowodem tylko wtedy, gdy jest prawdziwa i niezmieniona. Poprawiona, sklejona albo uzupełniona przestaje być opinią tego klienta i wprowadza w błąd, a zgoda chroni i jego, i wiarygodność profilu."
+        },
+        {
+          "id": "IG-12",
+          "poziom": "MENTOR",
+          "typ": "jednokrotny",
+          "ccp": false,
+          "pytanie": "Po słabej przedsprzedaży poprawiono formularz i jednocześnie dano rabat. Zamówień przybyło. Co z tego wiadomo?",
+          "opcje": [
+            "Że zadziałał rabat i warto go powtarzać",
+            "Że zadziałał formularz, a rabat był zbędny",
+            "Nie wiadomo, która zmiana pomogła",
+            "Że rolka była od początku dobra"
+          ],
+          "poprawne": [
+            2
+          ],
+          "wyjasnienie": "Dwie zmiany naraz dały jeden wynik, więc nie da się ich rozdzielić. Następnym razem zmienia się jedną rzecz i patrzy na kliknięcia oraz zamówienia osobno; o samym rabacie i tak decyduje osoba ustalająca ceny."
+        }
+      ],
+      "pytaniaRozdzialow": [
+        {
+          "id": "IG-01",
+          "poziom": "JUNIOR",
+          "typ": "jednokrotny",
+          "ccp": false,
+          "pytanie": "Które zdanie z posta o chlebie jest korzyścią, a nie cechą wyrobu?",
+          "opcje": [
+            "Ciasto prowadzimy długo na zakwasie",
+            "Kroi się jeszcze na świąteczne śniadanie",
+            "Pieczemy go na kamieniu w piecu",
+            "W cieście są orzechy włoskie i żurawina"
+          ],
+          "poprawne": [
+            1
+          ],
+          "wyjasnienie": "Zakwas, kamień i dodatki opisują, czym wyrób jest. To, że chleb kroi się jeszcze na świąteczne śniadanie, mówi, co klient z tego ma w domu — i dopiero to odpowiada na pytanie „po co mi to”."
+        },
+        {
+          "id": "IG-03",
+          "poziom": "JUNIOR",
+          "typ": "jednokrotny",
+          "ccp": false,
+          "pytanie": "W schemacie AIDA rolka o chlebie z orzechami zaczyna się od noża w skórce. Który krok to realizuje?",
+          "opcje": [
+            "Działanie — zachęca do zamówienia",
+            "Ochotę — pokazuje korzyść w domu",
+            "Uwagę — zatrzymuje przewijanie",
+            "Zainteresowanie — pokazuje skład"
+          ],
+          "poprawne": [
+            2
+          ],
+          "wyjasnienie": "Nóż i trzask skórki mają zatrzymać kciuk, czyli złapać uwagę. Przekrój buduje zainteresowanie, korzyść w życiu klienta — ochotę, a jeden krok z danymi — działanie."
+        },
+        {
+          "id": "IG-05",
+          "poziom": "SAMODZIELNY",
+          "typ": "jednokrotny",
+          "ccp": false,
+          "pytanie": "Które zdanie to konsekwencja w schemacie PAS napisana bez straszenia?",
+          "opcje": [
+            "„Kto nie zamówi, zostanie bez chleba na święta!”",
+            "„W Wigilię chleby z orzechami schodzą do południa”",
+            "„Nie ryzykuj — za chwilę będzie za późno”",
+            "„Ostatnia szansa, potem już nigdy nie upieczemy”"
+          ],
+          "poprawne": [
+            1
+          ],
+          "wyjasnienie": "Zdanie o tym, że chleby schodzą do południa, klient może sprawdzić i wziąć pod uwagę przy planowaniu. Pozostałe naciskają strachem albo przesadą i uczą klienta nie wierzyć kolejnym postom."
+        },
+        {
+          "id": "IG-07",
+          "poziom": "SAMODZIELNY",
+          "typ": "jednokrotny",
+          "ccp": false,
+          "pytanie": "Który zestaw tworzy kompletny post BAB o przedsprzedaży?",
+          "opcje": [
+            "Skład, technologia pieczenia i zdjęcie przekroju z bliska",
+            "Problem, konsekwencja i rozwiązanie z datą odbioru",
+            "Kolejka przed świętami, odbiór bez kolejki, formularz",
+            "Uwaga, zainteresowanie, ochota i jedno działanie"
+          ],
+          "poprawne": [
+            2
+          ],
+          "wyjasnienie": "Kolejka to obraz „przed”, odbiór bez kolejki to „po”, a formularz z terminem to droga. Problem–konsekwencja–rozwiązanie to PAS, a cztery kroki uwagi do działania to AIDA."
+        },
+        {
+          "id": "IG-09",
+          "poziom": "JUNIOR",
+          "typ": "jednokrotny",
+          "ccp": false,
+          "pytanie": "Czego brakuje w poście: „Nowy chleb z orzechami! [cena za bochenek], 30 sztuk. Zamów do 21 grudnia przez formularz w profilu”?",
+          "opcje": [
+            "Hasztagów i oznaczenia lokalizacji",
+            "Dnia, godziny i miejsca odbioru",
+            "Słowa „wyjątkowy” w pierwszym zdaniu",
+            "Informacji o historii przepisu"
+          ],
+          "poprawne": [
+            1
+          ],
+          "wyjasnienie": "Klient wie, co, za ile i do kiedy zamówić, ale nie wie, kiedy i gdzie odebrać. Bez tego post zamienia się w pytanie, które większość osób zada dopiero po kilku dniach albo wcale."
+        },
+        {
+          "id": "IG-11",
+          "poziom": "SAMODZIELNY",
+          "typ": "jednokrotny",
+          "ccp": false,
+          "pytanie": "Po rolce 40 osób kliknęło link, a przyszły 2 zamówienia. Co sprawdzasz najpierw?",
+          "opcje": [
+            "Porę publikacji i liczbę użytych hasztagów",
+            "Muzykę, napisy i długość całego nagrania",
+            "Ścieżkę zamówienia na telefonie, bez logowania",
+            "Wysokość ceny wobec okolicznych piekarni"
+          ],
+          "poprawne": [
+            2
+          ],
+          "wyjasnienie": "40 kliknięć oznacza, że rolka zaciekawiła. Ludzi zgubiło to, co było po kliknięciu — logowanie, nieczytelna strona, brak godziny odbioru. Pora, muzyka i cena to dopiero kolejne pytania."
+        }
+      ]
+    },
+    {
       "id": "tom-jak-czytac-angielska-recepture-i-odpowiedziec-przy-ladzie",
       "nazwa": "Jak czytać angielską recepturę i odpowiedzieć przy ladzie",
       "etykieta": "Angielski: receptura i lada",
@@ -45646,6 +46337,7 @@ figure.schemat figcaption::before{content:"Schemat · ";font-weight:600;color:va
     "tom-higiena-i-bezpieczenstwo-ccp",
     "tom-obsluga-i-sprzedaz",
     "tom-lada-doradzanie-i-witryna",
+    "tom-post-i-rolka-ktore-sprzedaja-premiera-i-przedsprzedaz",
     "tom-trudny-klient-i-sztuka-naprawy",
     "tom-goscinnosc-czego-ucza-inne-szkoly",
     "tom-rytm-zmiany-w-sklepie",
@@ -46439,6 +47131,10 @@ figure.schemat figcaption::before{content:"Schemat · ";font-weight:600;color:va
         {
           "nazwa": "Przekazanie zmiany i wspólna odpowiedzialność",
           "id": "tom-przekazanie-zmiany-i-wspolna-odpowiedzialnosc"
+        },
+        {
+          "nazwa": "Post i rolka, które sprzedają: premiera i przedsprzedaż",
+          "id": "tom-post-i-rolka-ktore-sprzedaja-premiera-i-przedsprzedaz"
         }
       ]
     },
@@ -46579,6 +47275,10 @@ figure.schemat figcaption::before{content:"Schemat · ";font-weight:600;color:va
         {
           "nazwa": "Przytłoczenie, koncentracja i stare alarmy",
           "id": "tom-przytloczenie-koncentracja-i-stare-alarmy"
+        },
+        {
+          "nazwa": "Post i rolka, które sprzedają: premiera i przedsprzedaż",
+          "id": "tom-post-i-rolka-ktore-sprzedaja-premiera-i-przedsprzedaz"
         }
       ]
     },
@@ -46653,6 +47353,10 @@ figure.schemat figcaption::before{content:"Schemat · ";font-weight:600;color:va
         {
           "nazwa": "Emocje w codzienności: rozpoznać, nazwać, wyregulować",
           "id": "tom-emocje-w-codziennosci-rozpoznac-nazwac-wyregulowac"
+        },
+        {
+          "nazwa": "Post i rolka, które sprzedają: premiera i przedsprzedaż",
+          "id": "tom-post-i-rolka-ktore-sprzedaja-premiera-i-przedsprzedaz"
         }
       ]
     },
@@ -46860,6 +47564,10 @@ figure.schemat figcaption::before{content:"Schemat · ";font-weight:600;color:va
         {
           "nazwa": "Nawyk i utrzymanie zmiany",
           "id": "tom-nawyk-i-utrzymanie-zmiany"
+        },
+        {
+          "nazwa": "Post i rolka, które sprzedają: premiera i przedsprzedaż",
+          "id": "tom-post-i-rolka-ktore-sprzedaja-premiera-i-przedsprzedaz"
         }
       ]
     },
@@ -47527,6 +48235,10 @@ figure.schemat figcaption::before{content:"Schemat · ";font-weight:600;color:va
         {
           "tom": "Jak czytać angielską recepturę i odpowiedzieć przy ladzie",
           "po_co": "Obcojęzyczny klient pyta o skład i alergen. Ten moduł daje zdanie odmowne i odruch wskazania wykazu zamiast odpowiadania z pamięci."
+        },
+        {
+          "tom": "Post i rolka, które sprzedają: premiera i przedsprzedaż",
+          "po_co": "Premiera i przedsprzedaż ogłaszane w sieci: post, który ma cenę, termin i jeden krok, oraz dwie liczby — kliknięcia i zamówienia — liczone osobno."
         },
         {
           "tom": "Przytłoczenie, koncentracja i stare alarmy",
